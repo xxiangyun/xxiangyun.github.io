@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xiangyun Xia — Financial Engineer</title>
+  <meta
+    name="description"
+    content="Xiangyun Xia is an MSc Financial Engineering candidate at NUS with experience in valuation modelling, derivatives, fixed income, and equity research."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ee;
+      --surface: #ffffff;
+      --surface2: #ede9e3;
+      --border: #d9d2c7;
+      --accent: #9a6f3b;
+      --accent2: #2e6a8a;
+      --text: #1a1714;
+      --muted: #6b6358;
+      --dim: #a89f94;
+      --focus: #1f5f84;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Outfit", sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* Grid background */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 242, 238, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 0 3rem;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 4.2rem;
+    }
+
+    .nav-logo {
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cv {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .nav-cv:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* Hero */
+    #hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 3rem 5rem;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-name {
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(4rem, 9vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.2em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      max-width: 560px;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.9s forwards;
+    }
+
+    .btn {
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.75rem;
+      border: 1px solid;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--dim);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5rem;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      background: rgba(245, 242, 238, 0.85);
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      padding: 0 2rem;
+      text-transform: uppercase;
+    }
+
+    .ticker-item span {
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Decorative lines */
+    .hero-lines {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-lines svg { width: 100%; height: 100%; }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* About */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box {
+      background: var(--surface);
+      padding: 2rem;
+    }
+
+    .stat-number {
+      font-family: "DM Serif Display", serif;
+      font-size: 2.8rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Experience */
+    #experience .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .exp-item:hover { background: rgba(200, 169, 110, 0.03); }
+
+    .exp-meta { padding-right: 2rem; }
+
+    .exp-period {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .exp-loc {
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      color: var(--dim);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .exp-role {
+      font-family: "DM Serif Display", serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .exp-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-bullet {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .exp-bullet::before {
+      content: "→";
+      color: var(--accent2);
+      flex-shrink: 0;
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      margin-top: 0.15rem;
+    }
+
+    .exp-tag {
+      display: inline-block;
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--dim);
+      color: var(--dim);
+      margin-top: 1rem;
+      margin-right: 0.4rem;
+    }
+
+    /* Education */
+    #education .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .edu-card {
+      background: var(--surface);
+      padding: 2.5rem;
+    }
+
+    .edu-degree {
+      font-family: "DM Serif Display", serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-school {
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-gpa {
+      font-size: 2.2rem;
+      font-family: "DM Serif Display", serif;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-gpa-label {
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .course-tag {
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.7rem;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Skills */
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .skill-group {
+      background: var(--surface);
+      padding: 2rem;
+    }
+
+    .skill-group-title {
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent2);
+      color: var(--accent2);
+    }
+
+    /* Contact */
+    #contact {
+      min-height: 40vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-inner { max-width: 700px; }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-line:hover .contact-arrow { color: var(--accent); transform: translateX(4px); }
+    .contact-line:hover .contact-label { color: var(--text); }
+
+    .contact-key {
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dim);
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .contact-arrow {
+      margin-left: auto;
+      color: var(--dim);
+      transition: all 0.2s;
+      font-family: "DM Mono", monospace;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    footer p {
+      font-family: "DM Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 980px) {
+      .nav-links { gap: 1.35rem; }
+      .nav-cv { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      #education .edu-grid { grid-template-columns: 1fr; }
+      #skills .skills-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .hero-cta { flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="nav-logo" href="#hero">XY_Xia</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cv" href="mailto:xiaxiangyun0221@gmail.com">Email</a>
+  </div>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="container">
+      <div class="hero-lines" aria-hidden="true">
+        <svg viewBox="0 0 600 900" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="900" x2="600" y2="0" stroke="#d9d2c7" stroke-width="1"/>
+          <line x1="100" y1="900" x2="600" y2="150" stroke="#d9d2c7" stroke-width="1"/>
+          <line x1="300" y1="900" x2="600" y2="450" stroke="#d9d2c7" stroke-width="1"/>
+          <circle cx="580" cy="100" r="120" stroke="#9a6f3b" stroke-width="0.5" fill="none" opacity="0.3"/>
+          <circle cx="580" cy="100" r="80" stroke="#9a6f3b" stroke-width="0.5" fill="none" opacity="0.2"/>
+          <circle cx="580" cy="100" r="40" stroke="#9a6f3b" stroke-width="1" fill="none" opacity="0.3"/>
+          <polyline points="200,700 250,650 280,680 320,580 360,610 400,520 440,500 480,460 520,430 560,390" stroke="#2e6a8a" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <polyline points="200,750 250,720 290,740 330,700 370,680 410,640 450,660 490,610 530,590 570,550" stroke="#9a6f3b" stroke-width="1" fill="none" opacity="0.25"/>
+        </svg>
+      </div>
+
+      <div class="hero-tag">MSc Financial Engineering · NUS · Singapore</div>
+      <h1 class="hero-name">Xiangyun<br><em>Xia</em></h1>
+      <p class="hero-subtitle">Quantitative finance professional specializing in derivatives pricing, valuation modelling, and structured fixed income, bridging theory and markets.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-item"><span>DCF</span>Valuation Modelling</div>
+        <div class="ticker-item"><span>∂</span>Stochastic Calculus</div>
+        <div class="ticker-item"><span>Δ</span>Advanced Derivatives Pricing</div>
+        <div class="ticker-item"><span>σ</span>Fixed Income</div>
+        <div class="ticker-item"><span>∫</span>Quantitative Macroeconomics</div>
+        <div class="ticker-item"><span>λ</span>WACC / FCFF Analysis</div>
+        <div class="ticker-item"><span>β</span>Equity Research</div>
+        <div class="ticker-item"><span>π</span>Purchase Price Allocation</div>
+        <div class="ticker-item"><span>ρ</span>IFRS 16 Valuation</div>
+        <div class="ticker-item"><span>DCF</span>Valuation Modelling</div>
+        <div class="ticker-item"><span>∂</span>Stochastic Calculus</div>
+        <div class="ticker-item"><span>Δ</span>Advanced Derivatives Pricing</div>
+        <div class="ticker-item"><span>σ</span>Fixed Income</div>
+        <div class="ticker-item"><span>∫</span>Quantitative Macroeconomics</div>
+        <div class="ticker-item"><span>λ</span>WACC / FCFF Analysis</div>
+        <div class="ticker-item"><span>β</span>Equity Research</div>
+        <div class="ticker-item"><span>π</span>Purchase Price Allocation</div>
+        <div class="ticker-item"><span>ρ</span>IFRS 16 Valuation</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-label">01 — Profile</div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I am an <strong>MSc Financial Engineering candidate</strong> at the National University of Singapore (GPA 4.50/5.00), currently working as an Audit &amp; Assurance Associate at <strong>Deloitte</strong>.</p>
+          <p>My background spans <strong>sell-side research</strong>, <strong>deal advisory</strong>, and <strong>fixed income</strong>, giving me a cross-functional view of how capital markets operate in practice. I built and reviewed valuation models for 25+ projects across SEA at BDO, co-authored published equity research at Guotai Haitong, and supported bond issuance documentation at Industrial Securities.</p>
+          <p>At the intersection of <strong>mathematics and markets</strong>, I am drawn to problems that require rigorous quantitative frameworks and practical judgment, from option pricing trees to transaction-focused valuation analysis.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number">4.50</div>
+            <div class="stat-label">NUS GPA</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Valuation Projects</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">14</div>
+            <div class="stat-label">Entities Analyzed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">7</div>
+            <div class="stat-label">Bond Issuances</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-label">02 — Experience</div>
+      <div class="exp-list">
+
+        <article class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Jan 2026 — Present</div>
+            <div class="exp-company">Deloitte &amp; Touche LLP</div>
+            <div class="exp-loc">Singapore</div>
+          </div>
+          <div>
+            <h2 class="exp-role">Audit &amp; Assurance Associate</h2>
+            <div class="exp-desc">
+              <p class="exp-bullet">Analysed investment and development property portfolios across 14 entities, validating cost structures and key balance sheet drivers through independent recalculations and data triangulation.</p>
+              <p class="exp-bullet">Evaluated revenue recognition for property developments by recomputing POC and POS, assessing alignment between sales, construction progress, and cost flows.</p>
+              <p class="exp-bullet">Performed tax recomputations and benchmarked budget assumptions against actual cost trends.</p>
+            </div>
+            <div>
+              <span class="exp-tag">Real Estate</span>
+              <span class="exp-tag">Financial Analysis</span>
+              <span class="exp-tag">Revenue Recognition</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-period">May — Dec 2025</div>
+            <div class="exp-company">BDO Advisory Pte Ltd.</div>
+            <div class="exp-loc">Singapore</div>
+          </div>
+          <div>
+            <h2 class="exp-role">Deal Advisory Intern</h2>
+            <div class="exp-desc">
+              <p class="exp-bullet">Built and reviewed valuation models (DCF, OPM, PPA, binomial/trinomial tree) for 25+ projects across SEA, supporting M&amp;A transactions and ESOP option pricing.</p>
+              <p class="exp-bullet">Performed WACC/FCFF calculations, sensitivity testing, and comparable company/transaction screening for auditor reviews.</p>
+              <p class="exp-bullet">Conducted ROU valuation under IFRS 16 and analysed intangible asset allocations for purchase price allocation.</p>
+            </div>
+            <div>
+              <span class="exp-tag">DCF</span>
+              <span class="exp-tag">Binomial Trees</span>
+              <span class="exp-tag">M&amp;A</span>
+              <span class="exp-tag">IFRS 16</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Oct 2024 — May 2025</div>
+            <div class="exp-company">Guotai Haitong Securities</div>
+            <div class="exp-loc">Shanghai, China</div>
+          </div>
+          <div>
+            <h2 class="exp-role">Research Intern</h2>
+            <div class="exp-desc">
+              <p class="exp-bullet">Co-authored the published report "SEA Consumer Sector - Restaurant Industry", analysing dining trends, delivery platforms, and Chinese cuisine globalization.</p>
+              <p class="exp-bullet">Contributed to 6 company research reports and 4 quarterly sector outlooks, including initiation-of-coverage work in Chinese and English.</p>
+              <p class="exp-bullet">Collaborated with lawyers to revise reports under legal and regulatory review, ensuring compliance.</p>
+            </div>
+            <div>
+              <span class="exp-tag">Equity Research</span>
+              <span class="exp-tag">Published Report</span>
+              <span class="exp-tag">SEA Markets</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Apr — Sep 2024</div>
+            <div class="exp-company">Industrial Securities</div>
+            <div class="exp-loc">Beijing, China</div>
+          </div>
+          <div>
+            <h2 class="exp-role">Fixed Income Intern</h2>
+            <div class="exp-desc">
+              <p class="exp-bullet">Prepared 7 bond applications and 7 prospectuses, and reviewed 13 due diligence files (120-630+ documents each) across pre- to post-issuance stages.</p>
+              <p class="exp-bullet">Produced 7 risk assessment reports and 2 on-site verification reports with solvency and repayment analysis.</p>
+              <p class="exp-bullet">Designed financing proposals including Sci-Tech Innovation Bonds and related policy research notes.</p>
+            </div>
+            <div>
+              <span class="exp-tag">Fixed Income</span>
+              <span class="exp-tag">Credit Analysis</span>
+              <span class="exp-tag">Bond Issuance</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-item reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Apr — Jul 2023</div>
+            <div class="exp-company">China Venture Investment Consulting</div>
+            <div class="exp-loc">Beijing, China</div>
+          </div>
+          <div>
+            <h2 class="exp-role">Innovation Business Intern</h2>
+            <div class="exp-desc">
+              <p class="exp-bullet">Supported a Fund-of-Funds client by evaluating a prospective fund's strategy, track record, and audited financials; interviewed GP leadership and investment team.</p>
+              <p class="exp-bullet">Produced PE/VC market research on China's investment themes, incorporated into the CEO's keynote speech at the firm's annual conference.</p>
+            </div>
+            <div>
+              <span class="exp-tag">PE/VC</span>
+              <span class="exp-tag">Fund Due Diligence</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-label">03 — Education</div>
+      <div class="edu-grid reveal">
+        <article class="edu-card">
+          <div class="edu-school">National University of Singapore</div>
+          <h2 class="edu-degree">MSc Financial Engineering</h2>
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--dim);margin-bottom:1.5rem;">Aug 2024 — Jan 2026</div>
+          <div class="edu-gpa">4.50 <span style="font-size:1rem;color:var(--muted)">/5.00</span></div>
+          <div class="edu-gpa-label">Grade Point Average</div>
+          <div class="edu-courses">
+            <span class="course-tag">Advanced Derivatives Pricing</span>
+            <span class="course-tag">Stochastic Calculus</span>
+            <span class="course-tag">Fixed Income</span>
+            <span class="course-tag">Quant Macroeconomics</span>
+            <span class="course-tag">Research Methods</span>
+          </div>
+        </article>
+        <article class="edu-card">
+          <div class="edu-school">Renmin University of China</div>
+          <h2 class="edu-degree">BEcon Finance</h2>
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--dim);margin-bottom:1.5rem;">Sep 2019 — Jun 2023</div>
+          <div class="edu-gpa">3.68 <span style="font-size:1rem;color:var(--muted)">/4.00</span></div>
+          <div class="edu-gpa-label">Grade Point Average</div>
+          <div class="edu-courses">
+            <span class="course-tag">Financial Engineering</span>
+            <span class="course-tag">Mathematical Analysis</span>
+            <span class="course-tag">Probability Theory</span>
+            <span class="course-tag">Asset Management</span>
+            <span class="course-tag">Corporate Finance</span>
+            <span class="course-tag">Microeconomics</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">04 — Toolkit</div>
+      <div class="skills-grid reveal">
+        <article class="skill-group">
+          <div class="skill-group-title">Quantitative</div>
+          <div class="skill-list">
+            <span class="skill-pill">DCF Modelling</span>
+            <span class="skill-pill">Options Pricing</span>
+            <span class="skill-pill">Binomial Trees</span>
+            <span class="skill-pill">WACC / FCFF</span>
+            <span class="skill-pill">Sensitivity Analysis</span>
+            <span class="skill-pill">Stochastic Calculus</span>
+            <span class="skill-pill">OPM / PPA</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <div class="skill-group-title">Technical</div>
+          <div class="skill-list">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">MATLAB</span>
+            <span class="skill-pill">Stata</span>
+            <span class="skill-pill">EViews</span>
+            <span class="skill-pill">Excel</span>
+            <span class="skill-pill">S&amp;P Capital IQ</span>
+            <span class="skill-pill">Wind / Choice</span>
+          </div>
+        </article>
+        <article class="skill-group">
+          <div class="skill-group-title">Domain</div>
+          <div class="skill-list">
+            <span class="skill-pill">Fixed Income</span>
+            <span class="skill-pill">M&amp;A Advisory</span>
+            <span class="skill-pill">Equity Research</span>
+            <span class="skill-pill">IFRS 16</span>
+            <span class="skill-pill">Credit Analysis</span>
+            <span class="skill-pill">Real Estate Finance</span>
+            <span class="skill-pill">SEA Markets</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">05 — Contact</div>
+      <div class="contact-inner reveal">
+        <h2 class="section-title">Let's connect.</h2>
+        <a class="contact-line" href="mailto:xiaxiangyun0221@gmail.com">
+          <span class="contact-key">Email</span>
+          <span class="contact-label">xiaxiangyun0221@gmail.com</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a class="contact-line" href="https://www.linkedin.com/in/xiangyun-xia-744432326" target="_blank" rel="noopener">
+          <span class="contact-key">LinkedIn</span>
+          <span class="contact-label">linkedin.com/in/xiangyun-xia-744432326</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a class="contact-line" href="https://github.com/xxiangyun" target="_blank" rel="noopener">
+          <span class="contact-key">GitHub</span>
+          <span class="contact-label">github.com/xxiangyun</span>
+          <span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Xiangyun Xia</p>
+    <p>MSc FE · NUS · Singapore</p>
+  </div>
+</footer>
+
+<script>
+  // Dynamic year
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("visible"), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
